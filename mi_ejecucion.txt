@@ -1,0 +1,57 @@
+EJECUCION TRABAJO SLURM
+
+1. Nombre del script ejecutado
+
+01-cola.sbatch
+
+2. Comando utilizado para enviar el trabajo a la cola
+
+primero=$(sbatch --parsable 01-cola.sbatch)
+
+3. Identificador del trabajo (JobID)
+
+4
+
+4. Consulta del estado del trabajo
+
+Comando utilizado:
+squeue -u "$USER"
+
+Salida obtenida:
+
+JOBID PARTITION NAME USER ST TIME NODES NODELIST(REASON)
+4     docencia  cola hpc  R  0:34 1     aula01
+
+El trabajo se encontraba en ejecución (R) en el nodo aula01.
+
+Comprobación del estado final:
+scontrol show job "$primero"
+
+Extracto de la salida obtenida:
+
+JobId=4 JobName=cola
+JobState=COMPLETED
+ExitCode=0:0
+RunTime=00:02:01
+TimeLimit=00:03:00
+StartTime=2026-12-16T17:19:04
+EndTime=2026-12-16T17:21:05
+Partition=docencia
+NodeList=aula01
+Command=/home/hpc/practica/01-cola.sbatch
+StdOut=/home/hpc/practica/cola-4.out
+
+El trabajo finalizó correctamente.
+
+5. Contenido del fichero de salida
+
+Fichero generado: cola-4.out
+
+Comando utilizado:
+cat "cola-${primero}.out"
+
+Salida obtenida:
+
+Trabajo 4 en codespaces-a90b66
+2026-12-16T17:19:05+00:00
+2026-12-16T17:21:05+00:00
